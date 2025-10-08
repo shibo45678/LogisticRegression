@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from ..utils.config import get_config
+from typing import Union
 
 '''逻辑斯蒂回归分类-信用卡欺诈检测(01变量/样本不均衡）
 商业价值：
@@ -18,7 +19,7 @@ class LogisticRegressionModel:
         self.model = LogisticRegression(C=C,**config.model_config) # 使用 ** 解包字典为关键字参数
         self.is_fitted = False # 训练后更新状态 initialize the fitted state
 
-    def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
+    def fit(self, X: pd.DataFrame, y: Union[pd.Series,np.ndarray]) -> None:
         self.model.fit(X, y)
         self.is_fitted = True  # It is purely about the state or history of the model itself.
 
