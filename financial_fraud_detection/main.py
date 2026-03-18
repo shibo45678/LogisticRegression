@@ -40,7 +40,7 @@ def main():
     set_config(best_c=best_c,  # 0.01
                undersample_data=undersample_data,
                model_config={
-                   'penalty': 'l1',
+                   'l1_ratio': 1,
                    'random_state': 42,
                    'solver': 'liblinear',
                    'max_iter': 5000,  # 可以降低，足够让C=0.01收敛

@@ -6,7 +6,7 @@ class GlobalConfig:
     def __init__(self):
         self.best_c = None  # 下采样之前参数调整C会变换，获取下采样后的最优 C
         self.undersample_data = None # 下采样数据
-        self.model_config = {'penalty': 'l1',
+        self.model_config = {'l1_ratio': 1,
                              'random_state': 42,
                              'solver': 'liblinear',
                              'max_iter': 12000,
